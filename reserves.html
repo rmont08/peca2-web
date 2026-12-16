@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reserves · PECA2</title>
+<meta name="description" content="Reserva la teva taula a PECA2: tria dia, hora i taula. Només sopars, de dimecres a diumenge.">
+<meta name="theme-color" content="#0c0708">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estil.css">
+</head>
+<body>
+<a class="salta" href="#contingut">Salta al contingut</a>
+<header class="cap">
+  <div class="contenidor">
+    <a class="marca" href="index.html"><img src="img/logo.png" alt="">PECA2</a>
+    <button class="obrir-menu" aria-expanded="false" aria-controls="menu">Menú</button>
+    <ul class="menu" id="menu">
+      <li><a href="index.html">Inici</a></li>
+      <li><a href="carta.html">Carta</a></li>
+      <li><a href="experiencia.html">Experiència</a></li>
+      <li><a href="index.html#on-som">On som</a></li>
+      <li><a class="btn" href="reserves.html">Reservar</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="contingut">
+<section class="pag-cap compacte"><div class="contenidor">
+<span class="eyebrow">Reserves · només sopars</span><h1>Reserva la teva <em>taula</em></h1>
+<p class="lead">En 4 passos: quantes persones i quin dia, l'hora, la taula al plànol i les teves dades. Les taules reservades es bloquegen al moment i rebràs la confirmació per correu.</p>
+</div></section>
+<section class="seccio" style="padding-top:10px"><div class="contenidor">
+<ol class="progres" aria-label="Passos de la reserva"><li class="actual">Dia</li><li>Hora</li><li>Taula</li><li>Dades</li></ol>
+<div class="assistent">
+ <div>
+  <div class="pas actiu" data-pas="1">
+    <h2 tabindex="-1">Quants sou i quin dia veniu?</h2>
+    <p class="ajuda">Obrim de dimecres a diumenge, només per sopar. Pots reservar fins a 60 dies vista.</p>
+    <div class="bloc"><span class="etiqueta">Persones</span><div class="persones" id="persones" role="group" aria-label="Nombre de persones"></div>
+      <p class="small" style="color:var(--gris);font-size:13px;margin-top:8px">De 7 a 12 persones: sala VIP privada. Grups més grans: <a href="mailto:peca2bcn@gmail.com">peca2bcn@gmail.com</a></p></div>
+    <div class="bloc"><span class="etiqueta">Dia</span>
+      <div class="calendari">
+        <div class="cal-cap"><button type="button" id="cal-ant" aria-label="Mes anterior">‹</button><strong id="cal-mes" aria-live="polite"></strong><button type="button" id="cal-seg" aria-label="Mes següent">›</button></div>
+        <div class="cal-graella" id="cal-graella"><span class="dset">Dl</span><span class="dset">Dt</span><span class="dset">Dc</span><span class="dset">Dj</span><span class="dset">Dv</span><span class="dset">Ds</span><span class="dset">Dg</span></div>
+        <div class="cal-llegenda"><span><i style="background:#24130f"></i>Disponible</span><span><i style="background:#24130f;border-color:var(--or);border-radius:50%;width:6px;height:6px"></i>Poques taules</span><span><i style="background:#070405"></i>Passat</span><span><i style="background:#0b0708"></i>Tancat (dl i dt)</span><span><i style="background:#140909"></i>Complet</span></div>
+      </div></div>
+    <div id="avis1"></div>
+    <div class="botons-pas"><button type="button" class="btn" id="seg1" disabled>Continuar: triar hora →</button></div>
+  </div>
+
+  <div class="pas" data-pas="2">
+    <h2 tabindex="-1">A quina hora?</h2>
+    <p class="ajuda">Torns del <strong id="titol-dia"></strong>. Divendres i dissabte hi ha dos torns de sopar.</p>
+    <div class="bloc"><div class="hores" id="hores" role="group" aria-label="Torn"></div></div>
+    <div id="avis2"></div>
+    <div class="botons-pas"><button type="button" class="btn buit" data-anar="1">← Canviar el dia</button><button type="button" class="btn" id="seg2" disabled>Continuar: triar taula →</button></div>
+  </div>
+
+  <div class="pas" data-pas="3">
+    <h2 tabindex="-1">Tria la teva taula</h2>
+    <p class="ajuda">Les taules fosques ja estan reservades. Les de línia discontínua no són per a la mida del vostre grup.</p>
+    <div class="mapa-taules" id="mapa">
+      <span class="zona" style="left:2%;top:4%">Cuina</span><span class="zona" style="left:2%;top:46%">Barra</span>
+      <span class="zona" style="left:84%;top:4%">DJ</span><span class="zona" style="left:72%;top:66%">VIP</span>
+      <span class="zona" style="left:2%;bottom:4%">Entrada ↓</span><span class="zona" style="left:38%;bottom:4%">Fotomaton</span>
+      <div class="mur" style="left:0;top:0;width:14%;height:100%;border-width:0 1px 0 0"></div>
+      <div class="mur" style="left:68%;top:64%;width:32%;height:36%;border-width:1px 0 0 1px"></div>
+    </div>
+    <p id="taula-triada" class="small" style="margin-top:12px;color:var(--or)" aria-live="polite"></p>
+    <div class="botons-pas"><button type="button" class="btn buit" data-anar="2">← Canviar l'hora</button><button type="button" class="btn buit" id="auto">Tria-me-la tu</button><button type="button" class="btn" id="seg3" disabled>Continuar: les teves dades →</button></div>
+  </div>
+
+  <div class="pas" data-pas="4">
+    <h2 tabindex="-1">Les teves dades</h2>
+    <p class="ajuda">T'enviarem la confirmació al correu.</p>
+    <form id="form-dades" novalidate><div class="form">
+      <div class="camp"><label for="nom">Nom i cognoms</label><input id="nom" name="nom" autocomplete="name" required><span class="error"></span></div>
+      <div class="camp"><label for="email">Correu electrònic</label><input id="email" name="email" type="email" autocomplete="email" required><span class="error"></span></div>
+      <div class="camp"><label for="telefon">Telèfon</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required><span class="error"></span></div>
+      <div class="camp"><label for="nota">Observacions (opcional)</label><input id="nota" name="nota" placeholder="Al·lèrgies, aniversari…"></div>
+      <label class="check ample"><input type="checkbox" name="rgpd" id="rgpd"> <span>He llegit i accepto les <a href="#" id="obre-cond">condicions de la reserva i del fotomaton</a>.</span></label>
+      <span class="error ample" id="err-rgpd" style="color:#ff8a7a;font-size:13px"></span>
+      <div id="avis4" class="ample"></div>
+      <div class="botons-pas ample"><button type="button" class="btn buit" data-anar="3">← Canviar la taula</button><button class="btn" type="submit">Confirmar la reserva</button></div>
+    </div></form>
+    <dialog id="condicions" aria-labelledby="cond-titol">
+      <div class="cond-cap">
+        <img src="img/logo.png" alt="" class="cond-logo">
+        <div><h3 id="cond-titol">Condicions de reserva, privacitat i fotomaton</h3><p>PECA2 SL · Darrera actualització: desembre de 2026</p></div>
+        <button type="button" class="cond-tanca" aria-label="Tancar">✕</button>
+      </div>
+      <div class="cond-barra"><i id="cond-progres"></i></div>
+      <div class="cond-text" id="cond-text" tabindex="0">
+        <p class="cond-intro">Abans de confirmar la reserva, llegeix aquestes condicions fins al final. Hi ha tres parts: com funcionen les reserves, què fem amb les teves dades i les normes del fotomaton. Al final hauràs d'acceptar per separat la reserva i el fotomaton.</p>
+        <nav class="cond-index"><span>Contingut</span><ol><li>Condicions de la reserva</li><li>Privacitat i protecció de dades</li><li>Condicions del fotomaton</li><li>Altres condicions</li></ol></nav>
+
+        <section><p class="cond-part">Part 1</p><h4>Condicions de la reserva</h4>
+          <h5>1.1. Qui som</h5>
+          <p>Aquesta web és de PECA2 SL, restaurant temàtic situat al carrer de Pujades, al Poblenou (08005 Barcelona). Per a qualsevol dubte ens pots escriure a <b>peca2bcn@gmail.com</b> o trucar al 930 000 000.</p>
+          <h5>1.2. Com funciona la reserva</h5>
+          <p>Només obrim per sopar. Dimecres, dijous i diumenge hi ha un torn a les 20:30, i divendres i dissabte, dos torns, a les 20:00 i a les 22:15. Dilluns i dimarts el restaurant és tancat.</p>
+          <p>Quan confirmes la reserva, la taula que has triat queda guardada per a tu en aquell torn i ningú més la pot reservar. Si dues persones intenten reservar la mateixa taula alhora, només ho aconsegueix la primera; l'altra rep un avís per triar-ne una altra. La reserva queda feta quan veus la pantalla de confirmació i reps el correu amb el codi de reserva (per exemple, PC2-A1B2C3).</p>
+          <h5>1.3. Puntualitat</h5>
+          <p>Et guardem la taula <b>15 minuts</b> a partir de l'hora reservada. Passat aquest temps, si no ens has avisat, la taula es pot donar a altres clients. El sopar és una experiència amb espectacle i començar tard afecta la resta de la sala.</p>
+          <h5>1.4. Canvis i cancel·lacions</h5>
+          <p>Per canviar o cancel·lar la reserva, respon el correu de confirmació o escriu-nos indicant el codi de reserva. Et demanem que ens avisis com a mínim amb <b>24 hores</b> d'antelació, perquè puguem oferir la taula a una altra persona. La reserva no té cap cost i no et demanem targeta.</p>
+          <h5>1.5. Grups i sala VIP</h5>
+          <p>Les taules de la sala són per a 1 a 4 persones. La taula llarga de prop del DJ és per a grups de 5 a 8 persones, i la sala VIP privada, per a grups de 7 a 12. Per a grups més grans o esdeveniments d'empresa, escriu-nos i ho preparem a part.</p>
+          <h5>1.6. Al·lèrgies i intoleràncies</h5>
+          <p>Si algú del grup té alguna al·lèrgia o intolerància, indica-ho a «Observacions» o respon el correu de confirmació. A la carta hi ha opcions vegetarianes. A la cuina fem servir tots els al·lèrgens habituals, i per això no podem garantir que no hi hagi traces.</p>
+          <h5>1.7. Normes del local</h5>
+          <p>PECA2 és un restaurant amb ambientació de terror elegant: llum baixa, música, personatges caracteritzats i efectes de fum. Si tens alguna condició (per exemple, epilèpsia fotosensible o asma), avisa'ns i adaptarem la taula. Els menors d'edat han de venir acompanyats d'un adult. Ens reservem el dret d'admissió d'acord amb la normativa vigent.</p>
+        </section>
+
+        <section><p class="cond-part">Part 2</p><h4>Privacitat i protecció de dades</h4>
+          <p>Complim el Reglament General de Protecció de Dades (RGPD, Reglament UE 2016/679) i la Llei orgànica 3/2018 (LOPDGDD).</p>
+          <table class="cond-taula">
+            <tr><th>Responsable</th><td>PECA2 SL · carrer de Pujades, Poblenou, Barcelona · peca2bcn@gmail.com</td></tr>
+            <tr><th>Quines dades</th><td>Nom i cognoms, correu electrònic, telèfon i, si les escrius, les observacions.</td></tr>
+            <tr><th>Per a què</th><td>Gestionar la teva reserva: guardar la taula, enviar-te la confirmació i avisar-te si hi ha algun canvi.</td></tr>
+            <tr><th>Base legal</th><td>El teu consentiment i la gestió de la reserva que ens demanes.</td></tr>
+            <tr><th>Quant de temps</th><td>Fins a 30 dies després del sopar. Després les esborrem, tret que la llei ens obligui a guardar-les (per exemple, en una factura).</td></tr>
+            <tr><th>Qui les veu</th><td>Només el personal de PECA2 que gestiona les reserves. El correu s'envia a través del servei de correu de Google (Gmail). No venem ni cedim dades a ningú.</td></tr>
+            <tr><th>Publicitat</th><td>No t'enviarem publicitat. Només rebràs els correus de la teva reserva.</td></tr>
+          </table>
+          <h5>2.1. Els teus drets</h5>
+          <p>Pots demanar en qualsevol moment veure les teves dades, corregir-les, esborrar-les, limitar-ne l'ús, oposar-te que les fem servir o rebre-les en un fitxer (drets d'accés, rectificació, supressió, limitació, oposició i portabilitat). Només cal que escriguis a peca2bcn@gmail.com indicant el teu nom i el codi de reserva. Si creus que no les hem tractat bé, pots presentar una reclamació a l'Autoritat Catalana de Protecció de Dades (apdcat.gencat.cat).</p>
+          <h5>2.2. Com les protegim</h5>
+          <p>Les dades viatgen xifrades (HTTPS) i es guarden en un servidor nostre, dins d'una xarxa separada i protegida per un tallafoc. Només s'hi pot accedir amb usuari i contrasenya, i en fem còpies de seguretat xifrades.</p>
+        </section>
+
+        <section><p class="cond-part">Part 3</p><h4>Condicions del fotomaton (Soul Capture)</h4>
+          <h5>3.1. Qui el pot fer servir</h5>
+          <p>El fotomaton és una cabina que hi ha a la sortida del restaurant. És exclusiu per als clients que han sopat a PECA2 i només funciona dins del local: no es pot fer servir des de la web ni des de fora.</p>
+          <h5>3.2. Com funciona</h5>
+          <p>A la pantalla tries un dels sis filtres, escrius el teu correu electrònic i, després d'un compte enrere de tres segons, es fa la foto. Te l'enviem al correu en pocs segons, amb el marc de PECA2. Dos dels filtres (Corona del Diable i Àngel caigut) fan servir intel·ligència artificial per trobar on és la cara i posar-hi els efectes. Aquesta detecció es fa a l'ordinador de la cabina mateix i no s'envia enlloc.</p>
+          <h5>3.3. Què fem amb la foto</h5>
+          <p>La foto només s'envia al correu que has escrit. <b>No la guardem</b>: no queda a l'ordinador de la cabina ni al nostre servidor. El correu que escrius tampoc es guarda; només es fa servir per enviar-te la foto. Revisa bé que el correu sigui correcte, perquè si t'equivoques la foto arribarà a una altra persona i no la podrem recuperar.</p>
+          <h5>3.4. Les altres persones de la foto</h5>
+          <p>Si a la foto hi surten altres persones, has de tenir el seu permís per fer-la, per rebre-la i, si vols, per compartir-la. Si hi surt algun menor, cal el permís del seu pare, mare o tutor.</p>
+          <h5>3.5. Xarxes socials i sorteig</h5>
+          <p>La foto és teva i en pots fer el que vulguis. Si la publiques a Instagram amb l'etiqueta <b>#PECA2</b> o mencionant <b>@peca2bcn</b>, entraràs al sorteig mensual d'un sopar per a dues persones. En aquest cas ens dones permís per tornar-la a compartir al nostre perfil, sempre citant-te. Si no ho vols, no cal que facis servir l'etiqueta.</p>
+          <h5>3.6. Ús de la cabina</h5>
+          <p>A la cabina hi caben fins a 4 persones. Dins hi ha una pantalla, una càmera i llums: tracta-ho amb cura i no estiris els cables. Si alguna cosa no funciona, avisa el personal de sala.</p>
+        </section>
+
+        <section><p class="cond-part">Part 4</p><h4>Altres condicions</h4>
+          <h5>4.1. Galetes</h5>
+          <p>Aquesta web només fa servir emmagatzematge tècnic per recordar les teves preferències. No hi ha galetes de publicitat ni d'anàlisi.</p>
+          <h5>4.2. Canvis en aquestes condicions</h5>
+          <p>Si canviem aquestes condicions, ho indicarem a la data de dalt de tot. Les condicions que valen per a la teva reserva són les que vas acceptar el dia que la vas fer.</p>
+          <h5>4.3. Llei aplicable</h5>
+          <p>Aquestes condicions es regeixen per la llei espanyola. Per a qualsevol conflicte, les dues parts acceptem els jutjats de Barcelona, sense perjudici dels drets que tens com a consumidor.</p>
+        </section>
+
+        <div class="cond-accepta">
+          <p>Per continuar, marca les dues caselles:</p>
+          <label class="check"><input type="checkbox" id="acc-web" disabled> <span>He llegit i accepto les <b>condicions de la reserva</b> i la <b>política de privacitat</b>.</span></label>
+          <label class="check"><input type="checkbox" id="acc-foto" disabled> <span>He llegit i accepto les <b>condicions del fotomaton</b>.</span></label>
+        </div>
+      </div>
+      <div class="cond-peu"><span id="cond-pista">Baixa fins al final per poder acceptar.</span><div><button type="button" class="btn buit" id="cond-no">Ara no</button> <button type="button" class="btn" id="cond-ok" disabled>Acceptar</button></div></div>
+    </dialog>
+  </div>
+  <div id="exit" class="exit" hidden aria-live="polite"></div>
+ </div>
+ <aside class="resum" aria-live="polite"><h3>La teva reserva</h3><dl id="resum"></dl>
+   <p class="small" style="margin-top:18px;color:var(--gris);font-size:13px">Et guardem la taula 15 minuts. Menú Els 7 Pecats: 49 €.</p></aside>
+</div></div></section>
+<script src="js/reserves.js"></script>
+</main>
+
+<footer class="peu">
+  <div class="contenidor">
+    <div class="graella">
+      <div><a class="marca" href="index.html"><img src="img/logo.png" alt="">PECA2</a><p style="margin-top:14px">Restaurant temàtic · Gastronomia, música i terror elegant a Barcelona.</p>
+        <div class="xarxes">
+          <a href="https://www.instagram.com/" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4zM12 2c-2.7 0-3 0-4.1.1C4.4 2.3 2.3 4.4 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.2 3.5 2.3 5.6 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.5-.2 5.6-2.3 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.2-3.5-2.3-5.6-5.8-5.8C15 2 14.7 2 12 2z"/></svg></a>
+          <a href="https://www.tiktok.com/" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0115.5 3h-3.1v12.4a2.6 2.6 0 11-1.8-2.5V9.7a5.7 5.7 0 104.9 5.6V9a7.4 7.4 0 004.3 1.4V7.3a4.3 4.3 0 01-3.2-1.5z"/></svg></a>
+          <a href="https://www.facebook.com/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2h-2.6C11.3 2 10 3.5 10 6v2H8v3.3h2V22h4V11.3h2.7L17 8h-3z"/></svg></a>
+        </div></div>
+      <div><h4>Visita</h4><ul><li><a href="carta.html">Carta</a></li><li><a href="experiencia.html">Experiència</a></li><li><a href="reserves.html">Reserves</a></li></ul></div>
+      <div><h4>Contacte</h4><ul><li><a href="mailto:peca2bcn@gmail.com">peca2bcn@gmail.com</a></li><li><a href="tel:+34930000000">930 000 000</a></li><li>Poblenou, Barcelona</li></ul></div>
+      <div><h4>Esdeveniments</h4><ul><li><a href="reserves.html#vip">Sala VIP (12 pax)</a></li><li><a href="mailto:peca2bcn@gmail.com">peca2bcn@gmail.com</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span class="any">2026</span> PECA2 SL · Projecte ASIX (Educem)</span><span><a href="#">Avís legal</a> · <a href="#">Privacitat</a> · <a href="#">Galetes</a></span></div>
+  </div>
+</footer>
+<div class="galetes" role="dialog" aria-label="Avís de galetes"><p>Aquesta web només fa servir emmagatzematge tècnic per recordar les teves preferències. No hi ha galetes publicitàries.</p><div class="accions"><button class="btn" data-valor="acceptat">D'acord</button><button class="btn buit" data-valor="rebutjat">Rebutjar</button></div></div>
+<a class="cta-mobil" href="reserves.html">Reservar taula</a>
+<script src="js/main.js"></script>
+</body>
+</html>
