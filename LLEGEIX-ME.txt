@@ -1,0 +1,63 @@
+WEB DE PECA2
+
+La web està feta amb HTML, CSS i JavaScript. Té un petit servidor fet amb
+Python que s'encarrega de les reserves, d'enviar els correus i del fotomaton.
+
+
+PÀGINES
+
+index.html        Portada: el concepte, els set pecats, preguntes i horari.
+carta.html        La carta. Es pot filtrar per pecat.
+experiencia.html  Què es viu a PECA2: el fotomaton, els robots, el DJ i qui som.
+reserves.html     Per reservar en 4 passos: dia, hora, taula i dades.
+404.html          La pàgina que surt si l'adreça no existeix.
+
+
+CARPETES
+
+css               L'estil de la web.
+js                Els programes de la web: reserves, filtres del fotomaton...
+img               Les imatges i les il·lustracions (a img\il).
+kiosk             La pantalla del fotomaton. No surt a la web: només
+                  s'obre des del restaurant.
+prototip          El primer esbós de la web.
+servidor          El servidor de Python.
+
+
+COM POSAR-LA EN MARXA
+
+La manera fàcil és fer doble clic a INICIAR_WEB.bat (a la carpeta principal
+del projecte). Si es vol fer a mà, des d'aquesta carpeta:
+
+    pip install -r servidor\requirements.txt
+    python servidor\servidor.py
+
+Després, al navegador: http://localhost:8080
+
+Per veure les reserves que s'han fet: http://localhost:8080/admin/reserves
+(demana l'usuari i la contrasenya del fitxer servidor\.env).
+
+
+ELS CORREUS
+
+Si no hi ha res configurat, els correus no s'envien: es desen a la carpeta
+servidor\correus_enviats i es poden obrir amb l'Outlook.
+Per enviar-los de veritat, cal copiar servidor\.env.example amb el nom .env i
+posar-hi el compte de correu. Amb Gmail cal una "contrasenya d'aplicació".
+El fitxer .env té contrasenyes i per això no es puja mai a internet.
+
+
+PROVES QUE HEM FET
+
+servidor\provar_correu.py      Envia un correu de prova.
+servidor\prova_kiosk_fora.py   Comprova que el fotomaton no funciona des de
+                               fora del restaurant.
+
+
+PUBLICAR-LA A INTERNET
+
+GitHub Pages no serveix perquè només publica pàgines sense servidor, i
+nosaltres necessitem el servidor per a les reserves i els correus.
+Per això hem triat Render i hem deixat fet el fitxer render.yaml amb la
+configuració. De moment la fem servir en local (INICIAR_WEB.bat). Quan es
+publiqui, al DNS del domini peca2.cat es fa que www apunti a Render.

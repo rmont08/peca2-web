@@ -1,0 +1,23 @@
+# Desplegament a Render (https://render.com)
+services:
+  - type: web
+    name: peca2-web
+    runtime: python
+    plan: free
+    buildCommand: pip install -r servidor/requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT --chdir servidor servidor:app
+    envVars:
+      - key: CORREU_REMITENT
+        value: peca2bcn@gmail.com
+      - key: CORREU_RESTAURANT
+        value: peca2bcn@gmail.com
+      - key: SMTP_HOST
+        sync: false        # s'omple al panell de Render (no va al codi)
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
