@@ -1,0 +1,4 @@
+servidor/.env
+servidor/dades/
+servidor/correus_enviats/
+__pycache__/

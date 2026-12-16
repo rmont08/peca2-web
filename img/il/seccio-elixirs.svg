@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca6"/><stop offset="1" stop-color="#a8843f"/></linearGradient>
+<radialGradient id="vitrall" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ffd27a"/><stop offset=".35" stop-color="#ff6a1f"/><stop offset=".7" stop-color="#b3120c"/><stop offset="1" stop-color="#3a0505"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a10" stop-opacity="0"/></radialGradient>
+<radialGradient id="flama" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffc24a"/><stop offset=".8" stop-color="#ff4a12"/><stop offset="1" stop-color="#ff4a12" stop-opacity="0"/></radialGradient>
+<linearGradient id="cortina" x1="0" x2="1"><stop offset="0" stop-color="#3a0606"/><stop offset=".5" stop-color="#8e1410"/><stop offset="1" stop-color="#2a0404"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="glowS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="boira" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs><defs><linearGradient id="fons" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140909"/><stop offset="1" stop-color="#0c0708"/></linearGradient></defs><g fill="none" stroke="url(#or)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 16 H58 V34 C70 40 74 52 72 64 C70 76 60 84 50 84 C40 84 30 76 28 64 C26 52 30 40 42 34 Z"/><path d="M32 60 H68"/><circle cx="44" cy="70" r="3"/><circle cx="56" cy="66" r="2"/></g></svg>

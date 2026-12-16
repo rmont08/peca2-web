@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.peca2.cat/sitemap.xml

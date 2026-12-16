@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="or" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dca6"/><stop offset="1" stop-color="#a8843f"/></linearGradient>
+<radialGradient id="vitrall" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ffd27a"/><stop offset=".35" stop-color="#ff6a1f"/><stop offset=".7" stop-color="#b3120c"/><stop offset="1" stop-color="#3a0505"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".55"/><stop offset="1" stop-color="#ff2a10" stop-opacity="0"/></radialGradient>
+<radialGradient id="flama" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".4" stop-color="#ffc24a"/><stop offset=".8" stop-color="#ff4a12"/><stop offset="1" stop-color="#ff4a12" stop-opacity="0"/></radialGradient>
+<linearGradient id="cortina" x1="0" x2="1"><stop offset="0" stop-color="#3a0606"/><stop offset=".5" stop-color="#8e1410"/><stop offset="1" stop-color="#2a0404"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="glowS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="boira" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+</defs><defs><linearGradient id="fons" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140909"/><stop offset="1" stop-color="#0c0708"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="#160b0b" stroke="url(#or)" stroke-width="2.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="#a8843f" stroke-width="1" stroke-dasharray="2 4"/><circle cx="50" cy="50" r="30" fill="url(#halo)" opacity=".5"/><g fill="none" stroke="url(#or)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 52 C30 34 70 34 82 52 C70 70 30 70 18 52 Z"/><circle cx="50" cy="52" r="11"/><circle cx="50" cy="52" r="4" fill="url(#or)"/><path d="M50 28 V20 M34 32 L30 25 M66 32 L70 25"/></g></svg>
