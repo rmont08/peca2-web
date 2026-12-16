@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Fotomaton PECA2 · Kiosk</title>
+<link rel="icon" href="/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--negre:#0c0708;--negre2:#160c0d;--vermell:#ee412b;--or:#c5a374;--paper:#fff0dc;--gris:#c8b6ad;--verd:#5fbf7a}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--negre);color:var(--paper);font-family:Inter,Arial,sans-serif;user-select:none;cursor:default}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--or);outline-offset:4px}
+/* Disposició fixa per a monitor 16:9 a pantalla completa */
+.kiosk{position:fixed;inset:0;display:grid;grid-template-columns:1fr 34vw;gap:2.2vw;padding:2.4vw 2.4vw 4.6vw}
+.escena{position:relative;background:#000;border:2px solid #5a2e23;overflow:hidden;align-self:center;aspect-ratio:4/3;max-height:100%;width:100%}
+.escena canvas{position:absolute;inset:0;width:100%;height:100%}
+.escena .marc{position:absolute;inset:2.4%;border:2px solid rgba(197,163,116,.85);pointer-events:none}
+.escena .marc img{position:absolute;right:2.5%;bottom:2.5%;width:14%}
+.escena .marc span{position:absolute;left:3%;bottom:3.5%;font:700 1.7vw Cinzel,Georgia,serif;text-shadow:0 2px 10px #000}
+.compte{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 22vw Cinzel,Georgia,serif;color:#fff;text-shadow:0 0 6vw var(--vermell);pointer-events:none}
+.compte.pop{animation:pop .95s ease-out}@keyframes pop{0%{transform:scale(1.7);opacity:0}25%{opacity:1}100%{transform:scale(.75);opacity:0}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.flash.on{animation:fl .9s ease-out}@keyframes fl{0%{opacity:1}100%{opacity:0}}
+.resultat{position:absolute;inset:0;display:none;background:#000}.resultat.on{display:block}.resultat img{width:100%;height:100%;object-fit:cover}
+.panell{display:flex;flex-direction:column;gap:1.4vw;min-height:0}
+.cap{display:flex;align-items:center;gap:1vw}.cap img{width:4.6vw}.cap h1{font-size:2.4vw;line-height:1}.cap p{color:var(--or);font:800 .8vw Inter;letter-spacing:.3em;text-transform:uppercase;margin-top:.3vw}
+.pas{border:1px solid #3a221d;background:var(--negre2);padding:1.1vw 1.2vw;transition:border-color .3s,opacity .3s}
+.pas.actiu{border-color:var(--vermell);box-shadow:0 0 0 1px var(--vermell) inset}
+.pas.fet{border-color:#2f5a3a}
+.pas h2{display:flex;align-items:center;gap:.8vw;font-size:1.45vw;margin-bottom:.9vw}
+.pas h2 .n{width:2.3vw;height:2.3vw;border-radius:50%;background:var(--vermell);color:#fff;display:inline-flex;align-items:center;justify-content:center;font:800 1.2vw Inter}
+.pas.fet h2 .n{background:var(--verd)}
+.filtres{display:grid;grid-template-columns:repeat(3,1fr);gap:.7vw}
+.filtres button{position:relative;border:3px solid transparent;background:#0c0708;padding:0 0 .55vw;text-align:center;transition:transform .15s,border-color .15s}
+.filtres button:hover{transform:translateY(-3px);border-color:#6b4a3c}
+.filtres button[aria-pressed=true]{border-color:var(--vermell);box-shadow:0 0 1.2vw #ee412b88}
+.filtres img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#1f1012}
+.filtres b{display:block;font:700 .95vw Inter;margin-top:.45vw}
+.filtres small{display:block;font-size:.72vw;color:var(--gris)}
+.filtres kbd{position:absolute;top:.4vw;left:.4vw;background:#0c0708dd;border:1px solid var(--or);color:var(--or);font:800 .8vw Inter;padding:.1vw .45vw}
+.correu input{width:100%;background:#0c0708;border:2px solid #5a4038;color:var(--paper);font:600 1.6vw Inter;padding:.9vw 1vw}
+.correu input:focus{border-color:var(--or);outline:none}
+.correu input.ok{border-color:var(--verd)}.correu input.ko{border-color:#ff7a6a}
+.dominis{display:flex;gap:.5vw;margin-top:.6vw;flex-wrap:wrap}
+.dominis button{border:1px solid #5a4038;padding:.45vw .7vw;font:600 .85vw Inter;color:var(--gris)}
+.dominis button:hover{border-color:var(--or);color:var(--paper)}
+.missatge{min-height:1.4vw;margin-top:.5vw;font:600 .95vw Inter;color:#ff9a8a}.missatge.ok{color:#8fe0a2}
+.consent{display:flex;gap:.7vw;align-items:center;margin-top:.5vw;font-size:.9vw;color:var(--gris);cursor:pointer}
+.consent input{width:1.5vw;height:1.5vw;accent-color:var(--vermell)}
+.dispara{width:100%;padding:1.35vw;background:var(--vermell);color:#fff;font:800 1.7vw Inter;letter-spacing:.12em;text-transform:uppercase;transition:transform .15s,filter .2s}
+.dispara:hover:not(:disabled){transform:scale(1.02)}
+.dispara:disabled{background:#3a1814;color:#a77b70;cursor:not-allowed}
+.estat{font-size:1vw;color:var(--gris);min-height:1.3vw;text-align:center}
+.peu{position:fixed;left:2.4vw;right:2.4vw;bottom:1.2vw;display:flex;justify-content:space-between;font:600 .85vw Inter;color:#8d7b72}
+.peu kbd{border:1px solid #5a4038;padding:.05vw .4vw;color:var(--paper);font:inherit}
+/* Pantalla de repòs */
+.repos{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vw;background:radial-gradient(ellipse at center,#2a0d0bcc,#0c0708f2 70%);text-align:center;cursor:pointer}
+.repos[hidden]{display:none}
+.repos img{width:16vw;filter:drop-shadow(0 0 3vw #ee412b66)}
+.repos h1{font-size:4.6vw}.repos h1 em{color:var(--vermell);font-style:normal}
+.repos p{font-size:1.5vw;color:var(--gris)}
+.repos .toca{margin-top:1vw;padding:1.2vw 3vw;background:var(--vermell);color:#fff;font:800 1.5vw Inter;letter-spacing:.15em;text-transform:uppercase;animation:batec 1.6s ease-in-out infinite}
+@keyframes batec{50%{transform:scale(1.05);box-shadow:0 0 3vw #ee412baa}}
+/* Fi */
+.final{position:fixed;inset:0;z-index:15;display:none;grid-template-columns:1.2fr 1fr;gap:3vw;align-items:center;padding:4vw;background:#0c0708f5}
+.final.on{display:grid}.final img{width:100%;border:2px solid var(--or);box-shadow:0 0 4vw #000}
+.final h2{font-size:3.2vw;margin-bottom:1vw}.final p{font-size:1.4vw;color:var(--gris);line-height:1.5}
+.final .botons{display:flex;gap:1vw;margin-top:2.2vw}
+.final .botons button{padding:1.1vw 2vw;font:800 1.15vw Inter;letter-spacing:.1em;text-transform:uppercase;border:2px solid var(--paper)}
+.final .botons button.prim{background:var(--vermell);border-color:var(--vermell);color:#fff}
+.final .tic{font-size:1.1vw;color:#8d7b72;margin-top:1.5vw}
+.error-cam{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:3vw;font-size:1.5vw;background:#0c0708ee}.error-cam.on{display:flex}
+/* compacte: tot ha de cabre en 1080 px sense desplaçament */
+.kiosk{padding:1.8vw 2vw 3.6vw}.panell{gap:.8vw;justify-content:center}
+.cap img{width:3.6vw}.cap h1{font-size:2vw}
+.pas{padding:.75vw 1vw}.pas h2{font-size:1.2vw;margin-bottom:.6vw}.pas h2 .n{width:1.9vw;height:1.9vw;font-size:1vw}
+.filtres{gap:.5vw}.filtres img{aspect-ratio:16/10}.filtres b{font-size:.85vw;margin-top:.3vw}.filtres small{font-size:.65vw}
+.correu input{font-size:1.35vw;padding:.65vw .8vw}
+.dominis{gap:.35vw;margin-top:.45vw;flex-wrap:nowrap}.dominis button{padding:.35vw .5vw;font-size:.72vw}
+.missatge{min-height:1.1vw;margin-top:.35vw;font-size:.85vw}.consent{font-size:.85vw;margin-top:.2vw}
+.dispara{padding:1.05vw;font-size:1.45vw}.estat{font-size:.9vw;min-height:1.1vw}
+.peu{bottom:.9vw}.peu span:last-child{display:none}
+</style></head>
+<body>
+<main class="kiosk">
+  <div class="escena" id="escena">
+    <canvas id="gl" width="1280" height="960"></canvas>
+    <canvas id="ar" width="1280" height="960"></canvas>
+    <div class="marc"><span>PECA2 · Una experiència infernal</span><img src="/img/logo.png" alt=""></div>
+    <div class="compte" id="compte"></div><div class="flash" id="flash"></div>
+    <div class="resultat" id="resultat"><img alt="La teva foto"></div>
+    <div class="error-cam" id="errorCam"></div>
+  </div>
+  <section class="panell">
+    <div class="cap"><img src="/img/logo.png" alt=""><div><h1>Fotomaton</h1><p>Només per als comensals</p></div></div>
+    <div class="pas actiu" id="pas1"><h2><span class="n">1</span>Tria el teu filtre</h2><div class="filtres" id="filtres"></div></div>
+    <div class="pas" id="pas2"><h2><span class="n">2</span>Escriu el teu correu</h2>
+      <div class="correu"><input id="correu" type="email" inputmode="email" autocomplete="off" spellcheck="false" placeholder="nom@exemple.com" aria-describedby="msg">
+        <div class="dominis" id="dominis"><button data-d="@gmail.com">@gmail.com</button><button data-d="@hotmail.com">@hotmail.com</button><button data-d="@outlook.com">@outlook.com</button><button data-d="@yahoo.es">@yahoo.es</button></div>
+        <div class="missatge" id="msg" aria-live="polite"></div>
+        <label class="consent"><input type="checkbox" id="consent"> Vull rebre la foto en aquest correu (no la guardem)</label></div></div>
+    <div class="pas" id="pas3"><h2><span class="n">3</span>Somriu!</h2>
+      <button class="dispara" id="dispara" disabled>Fer la foto</button>
+      <p class="estat" id="estat" aria-live="polite" style="margin-top:.7vw"></p></div>
+  </section>
+</main>
+<div class="peu"><span><kbd>1</kbd>–<kbd>6</kbd> canviar filtre · <kbd>Enter</kbd> fer la foto · <kbd>Esc</kbd> començar de nou</span><span>La foto t'arriba al correu en pocs segons · PECA2</span></div>
+
+<div class="final" id="final"><img id="finalImg" alt="La teva foto">
+  <div><h2 id="finalTitol">Enviant la foto…</h2><p id="finalText">Un moment, la teva ànima viatja cap al teu correu.</p>
+    <div class="botons"><button class="prim" id="unaAltra">Una altra foto</button><button id="acabar">He acabat</button></div>
+    <p class="tic" id="tic"></p></div></div>
+
+<div class="repos" id="repos"><img src="/img/logo.png" alt="PECA2"><h1>Fes-te la foto <em>infernal</em></h1>
+  <p>Tria un filtre, escriu el teu correu i en 3 segons tindràs la foto.</p><div class="toca">Toca el ratolí o qualsevol tecla</div></div>
+
+<script src="/js/filtres.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const demo = new URLSearchParams(location.search).has('demo');
+  const logo = new Image(); logo.src = '/img/logo.png';
+  const video = document.createElement('video'); video.muted = true; video.playsInline = true;
+  let fx, filtre = 'foc', ocupat = false, tempsInactiu = 0, compteFinal = null;
+  const LL = FiltresPECA2.LLISTA;
+
+  // ---------------- Filtres (botons amb miniatura real)
+  LL.forEach((f, i) => {
+    const b = document.createElement('button'); b.dataset.id = f.id;
+    b.innerHTML = `<kbd>${i + 1}</kbd><img alt=""><b>${f.nom}</b><small>${f.desc}</small>`;
+    b.setAttribute('aria-pressed', f.id === filtre);
+    b.onclick = () => triaFiltre(f.id); $('#filtres').appendChild(b);
+  });
+  const mostra = new Image(); mostra.src = '/img/equip.jpg';
+  FiltresPECA2.miniatures(mostra, 320, 240).then(m => $$('#filtres button').forEach(b => b.querySelector('img').src = m[b.dataset.id])).catch(() => {});
+  function triaFiltre(id) {
+    filtre = id; fx && fx.filtre(id);
+    $$('#filtres button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === id));
+    $('#pas1').classList.add('fet'); actualitza();
+    if (LL.find(f => f.id === id).ar && FiltresPECA2.estatAR !== 'llest') $('#estat').textContent = 'Buscant la teva cara…';
+  }
+
+  // ---------------- Correu
+  const correu = $('#correu');
+  const valid = () => /^[^@\s]{1,64}@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(correu.value.trim());
+  $$('#dominis button').forEach(b => b.onclick = () => { correu.value = correu.value.split('@')[0] + b.dataset.d; correu.focus(); actualitza(); });
+  correu.addEventListener('input', actualitza);
+  $('#consent').addEventListener('change', actualitza);
+  function actualitza() {
+    const ok = valid(), escrit = correu.value.length > 0;
+    correu.classList.toggle('ok', ok); correu.classList.toggle('ko', escrit && !ok && correu.value.includes('@'));
+    $('#msg').className = 'missatge' + (ok ? ' ok' : '');
+    $('#msg').textContent = ok ? '✓ Correu correcte' : (escrit && correu.value.includes('@') ? 'Revisa el correu (ex.: nom@gmail.com)' : '');
+    $('#pas2').classList.toggle('actiu', !(ok && $('#consent').checked)); $('#pas2').classList.toggle('fet', ok && $('#consent').checked);
+    const llest = ok && $('#consent').checked && fx && !ocupat;
+    $('#pas3').classList.toggle('actiu', !!llest);
+    const d = $('#dispara'); d.disabled = !llest;
+    d.textContent = !ok ? 'Escriu el teu correu' : !$('#consent').checked ? 'Marca la casella del correu' : 'Fer la foto  ·  3 s';
+  }
+
+  // ---------------- Càmera
+  async function engega() {
+    try {
+      let font = video;
+      if (demo) { font = new Image(); font.src = '/img/equip.jpg'; await font.decode(); }
+      else {
+        const s = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        video.srcObject = s; await video.play();
+      }
+      fx = new FiltresPECA2($('#gl'), { mirall: !demo, capa: $('#ar') });
+      fx.font(font); fx.filtre(filtre); fx.inicia(); actualitza();
+    } catch (e) {
+      $('#errorCam').classList.add('on');
+      $('#errorCam').textContent = e.name === 'NotAllowedError' ? 'La càmera està bloquejada. Avisa el personal de PECA2.' : 'No es troba la càmera. Avisa el personal de PECA2.';
+    }
+  }
+
+  // ---------------- So i compte enrere
+  let ac; const bip = (f, d = .12) => { try { ac = ac || new AudioContext(); const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.18, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + d); o.start(); o.stop(ac.currentTime + d); } catch (e) {} };
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+
+  async function dispara() {
+    if ($('#dispara').disabled || ocupat) return;
+    ocupat = true; actualitza(); $('#estat').textContent = 'Mira la càmera…';
+    const c = $('#compte');
+    for (const n of [3, 2, 1]) { c.textContent = n; c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); bip(660); await espera(1000); }
+    c.textContent = ''; bip(1320, .3);
+    const fl = $('#flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+    const foto = fx.captura(1600, 1200, { marc: true, logo }); const dataUrl = foto.toDataURL('image/jpeg', .9);
+    $('#finalImg').src = dataUrl; $('#final').classList.add('on');
+    $('#finalTitol').textContent = 'Enviant la foto…'; $('#finalText').textContent = 'Un moment, la teva ànima viatja cap al teu correu.';
+    try {
+      const r = await fetch('/api/fotomaton', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: correu.value.trim(), rgpd: true, filtre: fx.nom(), imatge: dataUrl }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Error ' + r.status);
+      $('#finalTitol').textContent = 'Foto enviada! 🔥';
+      $('#finalText').innerHTML = `L'hem enviada a <b style="color:var(--paper)">${correu.value.trim()}</b>.<br>Mira la safata d'entrada (i el correu brossa).<br>Gràcies per sopar a PECA2.`;
+    } catch (e) {
+      $('#finalTitol').textContent = 'No s\'ha pogut enviar';
+      $('#finalText').textContent = e.message + ' Torna-ho a provar o avisa el personal.';
+    }
+    ocupat = false; compteEnrereFinal(25);
+  }
+  function compteEnrereFinal(s) {
+    clearInterval(compteFinal);
+    compteFinal = setInterval(() => { s--; $('#tic').textContent = `Tornem a la pantalla inicial en ${s} s`; if (s <= 0) reinicia(true); }, 1000);
+  }
+  function unaAltra() { clearInterval(compteFinal); $('#final').classList.remove('on'); $('#tic').textContent = ''; fx.inicia(); actualitza(); $('#estat').textContent = 'Preparats per a una altra foto.'; }
+  function reinicia(repos) {
+    clearInterval(compteFinal); $('#final').classList.remove('on'); $('#tic').textContent = '';
+    correu.value = ''; $('#consent').checked = false;           // privacitat: no queda el correu del client anterior
+    triaFiltre('foc'); $('#pas1').classList.remove('fet'); $('#estat').textContent = ''; fx && fx.inicia(); actualitza();
+    if (repos) $('#repos').hidden = false;
+  }
+  $('#dispara').onclick = dispara; $('#unaAltra').onclick = unaAltra; $('#acabar').onclick = () => reinicia(true);
+
+  // ---------------- Pantalla de repòs i inactivitat
+  function desperta() { if (!$('#repos').hidden) { $('#repos').hidden = true; correu.focus(); } tempsInactiu = 0; }
+  ['mousemove', 'mousedown', 'keydown', 'touchstart'].forEach(e => addEventListener(e, desperta, true));
+  setInterval(() => { tempsInactiu++; if (tempsInactiu >= 90 && $('#repos').hidden && !ocupat) reinicia(true); }, 1000);
+
+  // ---------------- Teclat
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { reinicia(false); return; }
+    if ($('#final').classList.contains('on')) { if (e.key === 'Enter') unaAltra(); return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (!$('#dispara').disabled) dispara(); else if (valid() && !$('#consent').checked) { $('#consent').checked = true; actualitza(); } return; }
+    if (document.activeElement !== correu && /^[1-9]$/.test(e.key) && LL[+e.key - 1]) triaFiltre(LL[+e.key - 1].id);
+    if (document.activeElement === correu && e.altKey && /^[1-9]$/.test(e.key) && LL[+e.key - 1]) triaFiltre(LL[+e.key - 1].id);
+  });
+  addEventListener('contextmenu', e => e.preventDefault());
+  engega(); actualitza();
+})();
+</script>
+</body></html>
