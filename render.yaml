@@ -21,3 +21,8 @@ services:
         sync: false
       - key: ADMIN_PASS
         sync: false
+      # A Render totes les visites arriben a través del proxy de Render, i el servidor
+      # les veuria com si fossin de dins del restaurant. Amb una xarxa que no existeix,
+      # el fotomaton queda desactivat a la web pública: només funciona a DOCKER01.
+      - key: KIOSK_XARXES
+        value: "0.0.0.0/32"
